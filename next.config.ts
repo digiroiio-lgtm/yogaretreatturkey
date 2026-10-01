@@ -19,7 +19,7 @@ const ContentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   images: {
-    unoptimized: true
+    formats: ["image/avif", "image/webp"]
   },
   async headers() {
     return [

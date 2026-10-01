@@ -57,7 +57,8 @@ export const guides: Guide[] = [
       }
     ],
     coverImage: "/images/retreat-2.svg",
-    readTime: 8
+    readTime: 8,
+    publishedAt: "2026-01-20"
   },
   {
     slug: "what-to-expect-yoga-retreat",
@@ -115,6 +116,7 @@ export const guides: Guide[] = [
       }
     ],
     coverImage: "/images/retreat-7.svg",
-    readTime: 9
+    readTime: 9,
+    publishedAt: "2026-02-05"
   }
 ];
