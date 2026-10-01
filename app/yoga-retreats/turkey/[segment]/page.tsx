@@ -5,7 +5,11 @@ import { RetreatCard } from "@/components/retreats/retreat-card";
 import { AffiliateButton } from "@/components/ui/affiliate-button";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
-import { getRetreatsByCity, getRetreatsByCategory, getFeaturedRetreats } from "@/lib/retreats";
+import { getRetreatsByCity, getRetreatsByCategory, getFeaturedRetreats, getCityPriceSummary, formatPrice } from "@/lib/retreats";
+import { JsonLd } from "@/components/seo/json-ld";
+import { QuickAnswer } from "@/components/ui/quick-answer";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { collectionPageLd } from "@/lib/seo/jsonld";
 import { CITIES, CATEGORIES, RETREAT_TYPES } from "@/lib/constants";
 
 type Props = { params: Promise<{ segment: string }> };
@@ -32,17 +36,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { type, data } = found;
   if (type === "city") {
-    return {
-      title: `Yoga Retreats in ${data.name}, Turkey | 2026 Curated Guide`,
-      description: `Discover the best yoga retreats in ${data.name}, Turkey. ${data.description} Verified reviews, free cancellation, AI-matched recommendations.`,
-      alternates: { canonical: `/yoga-retreats/turkey/${segment}` }
-    };
+    return buildMetadata({
+      title: `Yoga Retreats in ${data.name}, Turkey (2026)`,
+      description: `Yoga retreats in ${data.name}, Turkey: ${data.description} Compare prices, retreat lengths and the best months to go.`,
+      path: `/yoga-retreats/turkey/${segment}`,
+      // Don't index a destination page until it lists at least one retreat.
+      noindex: getRetreatsByCity(segment).length === 0
+    });
   }
-  return {
-    title: `${data.name} in Turkey | Curated Yoga Retreats 2026`,
-    description: `Browse curated ${data.name.toLowerCase()} in Turkey. ${data.description} Verified reviews, transparent pricing, and expert curation.`,
-    alternates: { canonical: `/yoga-retreats/turkey/${segment}` }
-  };
+  return buildMetadata({
+    title: `${data.name} in Turkey (2026)`,
+    description: `Browse curated ${data.name.toLowerCase()} in Turkey. ${data.description} Transparent per-person pricing and clear inclusions.`,
+    path: `/yoga-retreats/turkey/${segment}`
+  });
 }
 
 export default async function SegmentPage({ params }: Props) {
@@ -91,7 +97,7 @@ export default async function SegmentPage({ params }: Props) {
           },
           {
             question: `How do I get to ${data.name} for a yoga retreat?`,
-            answer: `${segment === "antalya" ? "Antalya Airport (AYT) has direct international connections from major European cities." : segment === "cappadocia" ? "Fly to Kayseri (ASR) or Nevşehir (NAV) airport, or take the overnight bus from Istanbul." : "Fly to Dalaman (DLM) or Bodrum-Milas (BJV) airport depending on your exact destination."}`
+            answer: `${segment === "antalya" ? "Antalya Airport (AYT) has direct international connections from major European cities." : segment === "cappadocia" ? "Fly to Kayseri (ASR) or Nevşehir (NAV) airport, or take the overnight bus from Istanbul." : segment === "izmir" ? "Izmir Adnan Menderes Airport (ADB) has direct flights from many European cities; Alaçatı is roughly a 1-hour transfer." : segment === "istanbul" ? "Istanbul Airport (IST) and Sabiha Gökçen (SAW) have the widest international connections in Turkey." : "Fly to Dalaman (DLM) or Bodrum-Milas (BJV) airport depending on your exact destination."}`
           },
           {
             question: `What types of yoga retreats are available in ${data.name}?`,
@@ -129,27 +135,13 @@ export default async function SegmentPage({ params }: Props) {
     { label: data.name }
   ];
 
-  const schemaFAQ = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer }
-    }))
-  };
-
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: pageTitle,
-    itemListElement: displayRetreats.map((r, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: r.title,
-      url: `https://yogaretreatturkey.com/retreats/${r.slug}`
-    }))
-  };
+  const summary = type === "city" ? getCityPriceSummary(segment) : null;
+  const quickAnswer =
+    type === "city"
+      ? summary
+        ? `${data.name} currently has ${summary.count} yoga retreat${summary.count > 1 ? "s" : ""} listed here, priced ${formatPrice(summary.minPrice, summary.currency)}${summary.minPrice !== summary.maxPrice ? `–${formatPrice(summary.maxPrice, summary.currency)}` : ""} per person for ${summary.minDuration === summary.maxDuration ? `${summary.minDuration} days` : `${summary.minDuration}–${summary.maxDuration} days`}. The main retreat season is April to October. ${data.description}`
+        : `${data.description} We do not list any retreats in ${data.name} yet; the picks below are featured retreats elsewhere in Turkey.`
+      : `${data.name} in Turkey are listed with per-person prices and clear inclusions. ${data.description}`;
 
   return (
     <div>
@@ -166,6 +158,9 @@ export default async function SegmentPage({ params }: Props) {
             {pageTitle}
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-stone-600">{data.description}</p>
+          <div className="mt-6 max-w-3xl">
+            <QuickAnswer>{quickAnswer}</QuickAnswer>
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <AffiliateButton label={`Book a ${type === "city" ? cityName : categoryName} Retreat`} size="lg" />
             <Link
@@ -179,6 +174,9 @@ export default async function SegmentPage({ params }: Props) {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 py-14 md:px-6">
+        <h2 className="text-2xl font-semibold text-stone-900 mb-2">
+          {type === "city" ? `Retreats in ${data.name}` : data.name}
+        </h2>
         <p className="text-stone-500 text-sm mb-6">
           {retreats.length} retreat{retreats.length !== 1 ? "s" : ""} found
           {retreats.length === 0 && " — showing featured picks while we expand this destination"}
@@ -218,19 +216,20 @@ export default async function SegmentPage({ params }: Props) {
       )}
 
       <section className="mx-auto w-full max-w-4xl px-4 py-14 md:px-6">
-        <h3 className="text-2xl font-semibold text-stone-900 mb-8 text-center">
+        <h2 className="text-2xl font-semibold text-stone-900 mb-8 text-center">
           Frequently Asked Questions
-        </h3>
+        </h2>
         <FAQAccordion items={faqs} />
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFAQ) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      <JsonLd
+        data={collectionPageLd({
+          name: pageTitle,
+          description: data.description,
+          path: `/yoga-retreats/turkey/${segment}`,
+          about: cityName,
+          items: retreats.map((r) => ({ name: r.title, path: `/retreats/${r.slug}` }))
+        })}
       />
     </div>
   );

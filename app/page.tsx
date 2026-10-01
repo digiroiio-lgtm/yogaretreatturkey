@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { RetreatCard } from "@/components/retreats/retreat-card";
-import { ReviewCard } from "@/components/retreats/review-card";
+import { QuickAnswer } from "@/components/ui/quick-answer";
 import { SectionHeader } from "@/components/ui/section-header";
 import { AffiliateButton } from "@/components/ui/affiliate-button";
 import { BlogCard } from "@/components/blog/blog-card";
@@ -23,9 +23,9 @@ const faqs = [
       "Every listing is manually reviewed for host quality, accommodation standards, teaching credentials, and guest support before going live."
   },
   {
-    question: "Can I reserve now and confirm details later?",
+    question: "How do I book a retreat?",
     answer:
-      "Yes. You can place a soft reservation, then finalize room type and transfer preferences with our concierge team."
+      "Bookings are completed on our partner site, BookRetreats, where you can check live availability and the exact cancellation terms for each retreat. This site does not take payments."
   },
   {
     question: "Do you only list Turkey retreats?",
@@ -43,15 +43,6 @@ const featured = getFeaturedRetreats().slice(0, 4);
 const posts = getFeaturedPosts().slice(0, 3);
 
 export default function Home() {
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Yoga Retreat Turkey",
-    url: "https://yogaretreatturkey.com",
-    description:
-      "Curated luxury yoga retreats in Turkey with AI-powered matching and verified host standards."
-  };
-
   return (
     <div>
       {/* HERO */}
@@ -77,18 +68,15 @@ export default function Home() {
             </Link>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-600">
-            <span className="flex items-center gap-1.5">
-              <Star size={14} className="fill-amber-400 text-amber-400" />
-              4.7 avg rating
-            </span>
-            <span>✓ 2,300+ verified reviews</span>
-            <span>✓ Free cancellation options</span>
+            <span>✓ Hand-picked listings</span>
+            <span>✓ Per-person pricing</span>
+            <span>✓ Cancellation terms shown per retreat</span>
           </div>
         </div>
         <div className="relative h-[440px] overflow-hidden rounded-[2rem] border border-stone-200 bg-white shadow-[0_30px_60px_-40px_rgba(0,0,0,0.4)]">
           <Image
             src="/images/retreat-1.svg"
-            alt="Luxury yoga retreat in Turkey"
+            alt="Aegean Clarity yoga retreat on the Bodrum Peninsula, Turkey"
             fill
             className="object-cover"
             priority
@@ -96,17 +84,21 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
           <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/90 p-4 backdrop-blur">
-            <p className="text-xs uppercase tracking-[0.15em] text-stone-500">This month&apos;s top booking</p>
+            <p className="text-xs uppercase tracking-[0.15em] text-stone-500">Editor&apos;s pick</p>
             <p className="text-lg font-semibold text-stone-900">Aegean Clarity Retreat · Bodrum</p>
-            <div className="mt-1 flex items-center gap-2 text-xs text-stone-500">
-              <span className="flex items-center gap-1">
-                <Star size={11} className="fill-amber-400 text-amber-400" /> 4.9
-              </span>
-              <span>·</span>
-              <span className="text-red-600 font-medium animate-pulse">● 3 people viewing now</span>
-            </div>
+            <p className="mt-1 text-xs text-stone-500">7 nights · Vinyasa + Restorative</p>
           </div>
         </div>
+      </section>
+
+      {/* QUICK ANSWER */}
+      <section className="mx-auto w-full max-w-7xl px-4 pb-10 md:px-6">
+        <QuickAnswer label="Yoga retreats in Turkey at a glance">
+          Yoga retreats in Turkey typically run 4–8 days from April to October and cost roughly $1,200–$3,200 per
+          person including accommodation and meals. The main regions are Antalya, Muğla (Bodrum, Fethiye, Datça),
+          Izmir (Alaçatı) and Cappadocia. This site is an independent guide; bookings are completed on partner site
+          BookRetreats.
+        </QuickAnswer>
       </section>
 
       {/* TRUST BAR */}
@@ -122,7 +114,7 @@ export default function Home() {
       <section className="mx-auto w-full max-w-7xl px-4 py-16 md:px-6">
         <SectionHeader
           eyebrow="Turkey destinations"
-          title="Four regions. One unmistakable experience."
+          title="Turkey's wellness regions. One unmistakable experience."
           description="From Aegean luxury to Cappadocian silence — each region brings its own energy to your practice."
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -152,7 +144,7 @@ export default function Home() {
             eyebrow="Find your retreat style"
             title="Curated paths for different intentions"
             description="Browse by emotional goal, travel rhythm, and wellness depth."
-            as="h3"
+           
           />
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {retreatStyles.map((style) => (
@@ -175,7 +167,7 @@ export default function Home() {
           eyebrow="Featured retreats"
           title="High-demand experiences chosen by our editors"
           description="Premium stays with exceptional hosts, service standards, and guest outcomes."
-          as="h3"
+         
         />
         <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {featured.map((retreat) => (
@@ -190,7 +182,7 @@ export default function Home() {
       {/* CATEGORIES */}
       <section className="border-y border-stone-200 bg-stone-50">
         <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-6">
-          <h3 className="text-2xl font-semibold text-stone-900 mb-6">Popular Retreat Categories</h3>
+          <h2 className="text-2xl font-semibold text-stone-900 mb-6">Popular Retreat Categories</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {CATEGORIES.map((cat) => (
               <Link
@@ -208,6 +200,7 @@ export default function Home() {
 
       {/* WHY US */}
       <section className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-16 md:grid-cols-3 md:px-6">
+        <h2 className="sr-only md:col-span-3">Why use Yoga Retreat Turkey</h2>
         <div className="rounded-3xl border border-stone-200 bg-white p-6">
           <Shield className="text-stone-400 mb-3" size={24} />
           <h3 className="text-lg font-semibold text-stone-900">Curated, not crowded</h3>
@@ -220,8 +213,8 @@ export default function Home() {
         </div>
         <div className="rounded-3xl border border-stone-200 bg-white p-6">
           <Star className="text-stone-400 mb-3" size={24} />
-          <h3 className="text-lg font-semibold text-stone-900">2,300+ verified reviews</h3>
-          <p className="mt-2 text-sm text-stone-600">Real guest experiences from verified bookings. 4.7 average rating across all retreats.</p>
+          <h3 className="text-lg font-semibold text-stone-900">Transparent pricing</h3>
+          <p className="mt-2 text-sm text-stone-600">Per-person prices for the listed duration, with inclusions and exclusions spelled out on every retreat page.</p>
         </div>
       </section>
 
@@ -232,9 +225,9 @@ export default function Home() {
             <p className="mb-2 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-stone-500">
               <Sparkles size={14} /> AI Concierge
             </p>
-            <h3 className="text-3xl font-semibold tracking-tight text-stone-900">
+            <h2 className="text-3xl font-semibold tracking-tight text-stone-900">
               Tell us your preferences. Get your shortlist in under a minute.
-            </h3>
+            </h2>
             <p className="mt-3 text-stone-600">
               Dates, budget, vibe, room style, and wellness focus — we instantly map to your best-fit retreats.
             </p>
@@ -248,21 +241,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-16 md:px-6">
-        <SectionHeader
-          eyebrow="Guest stories"
-          title="Why discerning travellers keep coming back"
-          align="center"
-          as="h3"
-        />
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <ReviewCard quote="The curation quality is exceptional. It felt private, polished, and deeply restorative." author="A. Morgan" retreat="Aegean Clarity Retreat" />
-          <ReviewCard quote="AI matching was surprisingly accurate — first recommendation was exactly my style and budget." author="R. Khan" retreat="Nomad Balance Residency" />
-          <ReviewCard quote="Everything from transfer to host communication felt seamless and high trust." author="L. Foster" retreat="Cappadocia Breath & Silence" />
-        </div>
-      </section>
-
       {/* BLOG */}
       {posts.length > 0 && (
         <section className="border-t border-stone-200 bg-stone-50">
@@ -271,7 +249,7 @@ export default function Home() {
               eyebrow="Retreat knowledge"
               title="Guides & insights for better decisions"
               description="Expert articles to help you plan, book, and arrive prepared."
-              as="h3"
+             
             />
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {posts.map((post) => (
@@ -291,9 +269,9 @@ export default function Home() {
       <section className="mx-auto w-full max-w-7xl px-4 py-6 md:px-6">
         <div className="rounded-3xl border border-stone-200 bg-stone-900 p-8 text-white">
           <p className="text-xs uppercase tracking-[0.22em] text-stone-300">For hosts and retreat brands</p>
-          <h3 className="mt-2 text-3xl font-semibold">
+          <h2 className="mt-2 text-3xl font-semibold">
             Reach premium global guests without discounting your brand.
-          </h3>
+          </h2>
           <p className="mt-3 max-w-2xl text-stone-300">
             List once, get qualified enquiries, and scale your occupancy with better-fit guests.
           </p>
@@ -305,32 +283,18 @@ export default function Home() {
 
       {/* FAQ */}
       <section className="mx-auto w-full max-w-4xl px-4 py-16 md:px-6">
-        <SectionHeader title="Questions, answered elegantly" align="center" as="h3" />
+        <SectionHeader title="Questions, answered elegantly" align="center" />
         <div className="mt-8">
           <FAQAccordion items={faqs} />
         </div>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((faq) => ({
-                "@type": "Question",
-                name: faq.question,
-                acceptedAnswer: { "@type": "Answer", text: faq.answer }
-              }))
-            })
-          }}
-        />
       </section>
 
       {/* FINAL CTA */}
       <section className="mx-auto w-full max-w-7xl px-4 pb-20 md:px-6">
         <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center">
-          <h3 className="text-3xl font-semibold tracking-tight text-stone-900">
+          <h2 className="text-3xl font-semibold tracking-tight text-stone-900">
             Ready to choose your retreat season?
-          </h3>
+          </h2>
           <p className="mx-auto mt-3 max-w-2xl text-stone-600">
             Browse hand-picked options now or let our AI concierge prepare your personalised shortlist.
           </p>
@@ -343,10 +307,6 @@ export default function Home() {
         </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-      />
     </div>
   );
 }

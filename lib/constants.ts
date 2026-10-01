@@ -18,10 +18,10 @@ export const retreatStyles = [
 ];
 
 export const trustPoints = [
-  "✓ 4.7 avg rating · 2,300+ reviews",
-  "✓ Curated & verified retreats",
-  "✓ Free cancellation options",
-  "✓ Airport pickup available"
+  "✓ Hand-picked retreat listings",
+  "✓ Transparent per-person pricing",
+  "✓ Cancellation terms vary by host",
+  "✓ Airport transfer on selected retreats"
 ];
 
 export const CITIES = [
@@ -34,6 +34,11 @@ export const CITIES = [
     slug: "mugla",
     name: "Muğla",
     description: "Turquoise Aegean bays from Bodrum to Fethiye and pristine Datça."
+  },
+  {
+    slug: "izmir",
+    name: "Izmir",
+    description: "Aegean countryside farms and the laid-back Alaçatı coast, close to Izmir's airport."
   },
   {
     slug: "cappadocia",
@@ -78,7 +83,8 @@ export const RETREAT_TYPES = [
 
 export const CITY_LOCATION_MAP: Record<string, string[]> = {
   antalya: ["Antalya", "Antalya Old Town", "Kas"],
-  mugla: ["Bodrum Peninsula", "Bodrum Coast", "Fethiye", "Gocek", "Datca", "Oludeniz", "Alacati"],
+  mugla: ["Bodrum Peninsula", "Bodrum Coast", "Fethiye", "Gocek", "Datca", "Oludeniz"],
+  izmir: ["Izmir Countryside", "Alacati"],
   cappadocia: ["Cappadocia"],
   istanbul: ["Istanbul"]
 };

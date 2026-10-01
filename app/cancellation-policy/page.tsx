@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Refund & Cancellation Policy",
-  description: "Refund and cancellation policy placeholder for Yoga Retreat Turkey bookings.",
-  alternates: { canonical: "/cancellation-policy" }
-};
+  description: "Refund and cancellation policy for Yoga Retreat Turkey bookings.",
+  path: "/cancellation-policy",
+  noindex: true
+});
 
 export default function CancellationPolicyPage() {
   return (

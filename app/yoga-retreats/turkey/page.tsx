@@ -8,20 +8,19 @@ import { BlogCard } from "@/components/blog/blog-card";
 import { getFeaturedRetreats } from "@/lib/retreats";
 import { getFeaturedPosts } from "@/lib/blog";
 import { CITIES, CATEGORIES, RETREAT_TYPES } from "@/lib/constants";
-import { MapPin, Star } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { JsonLd } from "@/components/seo/json-ld";
+import { QuickAnswer } from "@/components/ui/quick-answer";
+import { CityPriceTable } from "@/components/ui/city-price-table";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { collectionPageLd } from "@/lib/seo/jsonld";
 
-export const metadata: Metadata = {
-  title: "Yoga Retreat Turkey | Best Turkish Yoga & Wellness Retreats 2026",
+export const metadata: Metadata = buildMetadata({
+  title: "Yoga Retreats in Turkey 2026: Prices, Regions & Best Time",
   description:
-    "Find the best yoga retreats in Turkey for 2026 — luxury Aegean villas, spiritual Cappadocia experiences, detox programs, and women's sanctuaries. 4.7 stars, 2,300+ reviews.",
-  openGraph: {
-    title: "Yoga Retreat Turkey | Curated Wellness Stays 2026",
-    description:
-      "Luxury yoga retreats across Turkey's finest destinations. AI-matched, verified, and curated.",
-    type: "website"
-  },
-  alternates: { canonical: "/yoga-retreats/turkey" }
-};
+    "Plan a yoga retreat in Turkey for 2026: prices by region, best months, retreat types and curated listings across Antalya, Muğla, Izmir and Cappadocia.",
+  path: "/yoga-retreats/turkey"
+});
 
 const faqs = [
   {
@@ -54,28 +53,6 @@ const faqs = [
 export default function TurkeyHubPage() {
   const featured = getFeaturedRetreats().slice(0, 4);
   const posts = getFeaturedPosts().slice(0, 3);
-
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Yoga Retreat Turkey",
-    url: "https://yogaretreatturkey.com",
-    description:
-      "Curated luxury yoga retreat discovery for Turkey with AI-powered matching and verified host standards."
-  };
-
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Top Yoga Retreats in Turkey",
-    description: "Curated selection of yoga retreats across Turkey's finest destinations",
-    itemListElement: featured.map((r, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: r.title,
-      url: `https://yogaretreatturkey.com/retreats/${r.slug}`
-    }))
-  };
 
   return (
     <div>
@@ -111,13 +88,16 @@ export default function TurkeyHubPage() {
             </Link>
           </div>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-stone-600">
-            <span className="flex items-center gap-1.5">
-              <Star size={14} className="fill-amber-400 text-amber-400" />
-              4.7 avg rating · 2,300+ reviews
-            </span>
-            <span>✓ Verified retreats only</span>
-            <span>✓ Free cancellation available</span>
-            <span>✓ Airport pickup offered</span>
+            <span>✓ Hand-picked listings</span>
+            <span>✓ Per-person pricing</span>
+            <span>✓ Cancellation terms vary by retreat</span>
+          </div>
+          <div className="mt-8 max-w-3xl">
+            <QuickAnswer>
+              A yoga retreat in Turkey typically lasts 4–8 days and costs roughly $1,200–$3,200 per person including
+              accommodation and meals. The best months are May, June, September and October. Popular regions are
+              Antalya, Muğla (Bodrum, Fethiye, Datça), Izmir (Alaçatı) and Cappadocia.
+            </QuickAnswer>
           </div>
         </div>
       </section>
@@ -129,14 +109,17 @@ export default function TurkeyHubPage() {
         </p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CITIES.map((city) => (
-            <Link
+            <div
               key={city.slug}
-              href={`/yoga-retreats/turkey/${city.slug}`}
               className="group rounded-2xl border border-stone-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-md"
             >
               <div className="flex items-center gap-2 mb-2">
                 <MapPin size={16} className="text-stone-400" />
-                <p className="text-lg font-medium text-stone-900">{city.name}</p>
+                <h3 className="text-lg font-medium text-stone-900">
+                  <Link href={`/yoga-retreats/turkey/${city.slug}`} className="hover:underline">
+                    {city.name}
+                  </Link>
+                </h3>
               </div>
               <p className="text-sm text-stone-500 leading-relaxed">{city.description}</p>
               <div className="mt-4 grid gap-1">
@@ -150,14 +133,22 @@ export default function TurkeyHubPage() {
                   </Link>
                 ))}
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </section>
 
+      <section className="mx-auto w-full max-w-7xl px-4 py-14 md:px-6">
+        <h2 className="text-2xl font-semibold text-stone-900 mb-2">Retreat prices by region</h2>
+        <p className="text-stone-600 mb-6">
+          Per-person price range and length of the retreats currently listed in each region.
+        </p>
+        <CityPriceTable />
+      </section>
+
       <section className="border-y border-stone-200 bg-stone-50">
         <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-6">
-          <h3 className="text-2xl font-semibold text-stone-900 mb-8">Browse by Retreat Type</h3>
+          <h2 className="text-2xl font-semibold text-stone-900 mb-8">Browse by Retreat Type</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {CATEGORIES.map((cat) => (
               <Link
@@ -175,9 +166,9 @@ export default function TurkeyHubPage() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 py-14 md:px-6">
-        <h3 className="text-2xl font-semibold text-stone-900 mb-2">Featured Turkey Retreats</h3>
+        <h2 className="text-2xl font-semibold text-stone-900 mb-2">Featured Turkey Retreats</h2>
         <p className="text-stone-600 mb-8">
-          Editor-curated selections across Turkey — verified for quality, safety, and host standards.
+          Editor-curated selections across Turkey.
         </p>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {featured.map((retreat) => (
@@ -192,7 +183,7 @@ export default function TurkeyHubPage() {
       {posts.length > 0 && (
         <section className="border-t border-stone-200 bg-stone-50">
           <div className="mx-auto w-full max-w-7xl px-4 py-14 md:px-6">
-            <h3 className="text-2xl font-semibold text-stone-900 mb-2">Turkey Retreat Guides</h3>
+            <h2 className="text-2xl font-semibold text-stone-900 mb-2">Turkey Retreat Guides</h2>
             <p className="text-stone-600 mb-8">Expert insights for planning your Turkey yoga retreat.</p>
             <div className="grid gap-6 md:grid-cols-3">
               {posts.map((post) => (
@@ -209,33 +200,20 @@ export default function TurkeyHubPage() {
       )}
 
       <section className="mx-auto w-full max-w-4xl px-4 py-14 md:px-6">
-        <h3 className="text-2xl font-semibold text-stone-900 mb-8 text-center">
+        <h2 className="text-2xl font-semibold text-stone-900 mb-8 text-center">
           Frequently Asked Questions
-        </h3>
+        </h2>
         <FAQAccordion items={faqs} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((faq) => ({
-                "@type": "Question",
-                name: faq.question,
-                acceptedAnswer: { "@type": "Answer", text: faq.answer }
-              }))
-            })
-          }}
-        />
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      <JsonLd
+        data={collectionPageLd({
+          name: "Yoga Retreats in Turkey",
+          description: "Curated yoga retreat listings across Turkey's main wellness regions.",
+          path: "/yoga-retreats/turkey",
+          about: "Turkey",
+          items: featured.map((r) => ({ name: r.title, path: `/retreats/${r.slug}` }))
+        })}
       />
     </div>
   );
