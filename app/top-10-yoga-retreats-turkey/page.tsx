@@ -7,7 +7,7 @@ import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { retreats } from "@/lib/data/retreats";
 import { formatPrice } from "@/lib/retreats";
 import { SELECTION_CRITERIA, PRICE_TIERS, INTERNAL_SEO_LINKS } from "@/lib/constants";
-import { AFFILIATE_URL } from "@/lib/affiliate";
+import { AFFILIATE_PARTNER, AFFILIATE_REL, bookingUrl } from "@/lib/affiliate";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/top-10-yoga-retreats-turkey" }
 };
 
-// Sort retreats by rating descending and take top 10
-const top10 = [...retreats].sort((a, b) => b.rating - a.rating).slice(0, 10);
+// Rated (imported) retreats first, then the rest; take top 10
+const top10 = [...retreats].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 10);
 
 const faqs = [
   {
     question: "How did you choose the top 10 yoga retreats in Turkey?",
     answer:
-      "We manually evaluated each retreat based on instructor credentials, accommodation quality, verified guest reviews, and overall experience value. Only retreats scoring 4.7+ are included."
+      "We compare retreats listed on BookYogaRetreats on teacher credentials, accommodation, location, what is included in the price and guest feedback on the listing. We do not accept payment for placement."
   },
   {
     question: "What is the best time to do a yoga retreat in Turkey?",
@@ -78,7 +78,7 @@ export default function Top10Page() {
           <div className="flex flex-col gap-2 text-sm text-stone-700">
             <span className="flex items-center gap-2">
               <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
-              2,300+ verified reviews
+              Per-person prices shown upfront
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
@@ -106,7 +106,7 @@ export default function Top10Page() {
         <SectionHeader
           eyebrow="2026 ranking"
           title="The 10 Best Yoga Retreats in Turkey"
-          description="Ranked by verified guest ratings, instructor quality, and overall experience. Each retreat has been manually reviewed by our editorial team."
+          description="Shortlisted on teaching style, setting, price and inclusions. Ratings, where shown, come from guest reviews on the partner listing."
         />
         <ol className="mt-10 space-y-10">
           {top10.map((retreat, index) => (
@@ -129,11 +129,15 @@ export default function Top10Page() {
                       <span className="text-stone-400 font-normal">— {retreat.locationArea}</span>
                     </h2>
                     <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-stone-500">
-                      <span className="flex items-center gap-1">
-                        <Star size={13} className="fill-amber-400 text-amber-400" />
-                        {retreat.rating.toFixed(2)} ({retreat.reviewCount} reviews)
-                      </span>
-                      <span>·</span>
+                      {retreat.rating ? (
+                        <>
+                          <span className="flex items-center gap-1">
+                            <Star size={13} className="fill-amber-400 text-amber-400" />
+                            {retreat.rating.toFixed(1)} ({retreat.reviewCount} reviews on {AFFILIATE_PARTNER.name})
+                          </span>
+                          <span>·</span>
+                        </>
+                      ) : null}
                       <span className="flex items-center gap-1">
                         <MapPin size={13} /> {retreat.locationArea}
                       </span>
@@ -181,9 +185,9 @@ export default function Top10Page() {
                 {/* CTAs */}
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a
-                    href={AFFILIATE_URL}
+                    href={bookingUrl(retreat)}
                     target="_blank"
-                    rel="nofollow sponsored"
+                    rel={AFFILIATE_REL}
                     className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-stone-700"
                   >
                     Check Availability
@@ -235,7 +239,7 @@ export default function Top10Page() {
                     <td className="px-5 py-4 font-medium">{formatPrice(retreat.price, retreat.currency)}</td>
                     <td className="px-5 py-4">{retreat.duration} days</td>
                     <td className="px-5 py-4 text-amber-600 font-medium">
-                      {retreat.rating.toFixed(2)} ★
+                      {retreat.rating ? `${retreat.rating.toFixed(1)} ★` : "—"}
                     </td>
                     <td className="px-5 py-4 text-stone-500">{retreat.yogaStyle}</td>
                   </tr>
@@ -272,22 +276,9 @@ export default function Top10Page() {
           </div>
           <div className="mt-10 md:mt-0 rounded-2xl border border-stone-200 bg-stone-50 p-6">
             <p className="text-sm text-stone-500 leading-relaxed">
-              Our editorial team evaluates retreats year-round. Each listing must maintain a minimum 4.6 rating from verified guest bookings to remain on this list. Rankings are updated seasonally to reflect new entries and changes in guest satisfaction scores.
+              Listing details, prices and ratings come from each retreat&apos;s page on {AFFILIATE_PARTNER.name} and are re-checked when
+              listings change. Always confirm dates, inclusions and cancellation terms on the listing before you book.
             </p>
-            <div className="mt-6 grid grid-cols-3 gap-4 text-center">
-              <div>
-                <p className="text-2xl font-semibold text-stone-900">{retreats.length}</p>
-                <p className="text-xs text-stone-500 mt-1">Retreats reviewed</p>
-              </div>
-              <div>
-                <p className="text-2xl font-semibold text-stone-900">4.7</p>
-                <p className="text-xs text-stone-500 mt-1">Avg platform rating</p>
-              </div>
-              <div>
-                <p className="text-2xl font-semibold text-stone-900">2,300+</p>
-                <p className="text-xs text-stone-500 mt-1">Verified reviews</p>
-              </div>
-            </div>
           </div>
         </div>
       </section>

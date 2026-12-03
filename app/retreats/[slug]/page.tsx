@@ -4,6 +4,7 @@ import { PricingWidget } from "@/components/retreats/pricing-widget";
 import { RetreatCard } from "@/components/retreats/retreat-card";
 import { AffiliateButton } from "@/components/ui/affiliate-button";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { AFFILIATE_PARTNER, bookingUrl } from "@/lib/affiliate";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { JsonLd } from "@/components/seo/json-ld";
 import { QuickAnswer } from "@/components/ui/quick-answer";
@@ -12,7 +13,7 @@ import { tripLd } from "@/lib/seo/jsonld";
 import { retreats } from "@/lib/data/retreats";
 import { Badge } from "@/components/ui/badge";
 import { formatPrice, getRetreatBySlug, getSimilarRetreats, getUpcomingMonth } from "@/lib/retreats";
-import { MapPin } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 import { notFound } from "next/navigation";
 
 export const dynamicParams = false;
@@ -34,6 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return buildMetadata({
     title: `${retreat.title}: ${retreat.duration} Days in ${retreat.locationArea}`,
     ownOgImage: true,
+    // Placeholder listings (not yet imported from BookYogaRetreats) stay out of the index.
+    noindex: !retreat.source,
     description: `${retreat.shortDescription} ${retreat.duration} days from ${formatPrice(retreat.price, retreat.currency)} per person. See inclusions, schedule and dates.`,
     path: `/retreats/${slug}`
   });
@@ -93,7 +96,19 @@ export default async function RetreatDetailPage({ params }: { params: Promise<{ 
               </p>
               <p>{retreat.duration} days</p>
               <p>{formatPrice(retreat.price, retreat.currency)} per person</p>
+              {retreat.rating && retreat.source ? (
+                <p className="inline-flex items-center gap-1">
+                  <Star size={15} className="fill-amber-400 text-amber-400" />
+                  {retreat.rating.toFixed(1)} ({retreat.reviewCount} reviews on {retreat.source.provider})
+                </p>
+              ) : null}
             </div>
+            {retreat.source ? (
+              <p className="mt-2 text-xs text-stone-500">
+                Details checked against the {retreat.source.provider} listing on{" "}
+                <time dateTime={retreat.source.lastChecked}>{retreat.source.lastChecked}</time>.
+              </p>
+            ) : null}
             <div className="mt-5">
               <QuickAnswer label="At a glance">
                 {retreat.title} is a {retreat.duration}-day {retreat.yogaStyle} yoga retreat in {retreat.locationArea},
@@ -108,7 +123,7 @@ export default async function RetreatDetailPage({ params }: { params: Promise<{ 
               ))}
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <AffiliateButton label="Book Now on BookRetreats" />
+              <AffiliateButton label={`Check availability on ${AFFILIATE_PARTNER.name}`} href={bookingUrl(retreat)} />
             </div>
           </div>
 
@@ -190,7 +205,7 @@ export default async function RetreatDetailPage({ params }: { params: Promise<{ 
         </div>
 
         <div className="space-y-5">
-          <PricingWidget price={retreat.price} currency={retreat.currency} duration={retreat.duration} />
+          <PricingWidget price={retreat.price} currency={retreat.currency} duration={retreat.duration} href={bookingUrl(retreat)} />
           <div className="rounded-3xl border border-stone-200 bg-white p-5">
             <p className="text-sm font-medium text-stone-900">Upcoming dates</p>
             <ul className="mt-3 space-y-2 text-sm text-stone-600">

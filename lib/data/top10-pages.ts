@@ -63,7 +63,7 @@ export function filterRetreatsForPage(
     !filter.tags?.length &&
     !filter.suitableFor?.length;
 
-  result.sort((a, b) => (sortByPrice ? a.price - b.price : b.rating - a.rating));
+  result.sort((a, b) => (sortByPrice ? a.price - b.price : (b.rating ?? 0) - (a.rating ?? 0)));
 
   return result;
 }

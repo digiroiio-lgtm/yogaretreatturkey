@@ -1,6 +1,9 @@
 import { Retreat } from "@/lib/types";
 import { IMAGES } from "@/lib/images";
 
+// PLACEHOLDER DATA — these 12 entries are sample listings, not real retreats.
+// They have no `source`, so their detail pages are noindex and excluded from the sitemap.
+// Replace them with real BookYogaRetreats listings (see docs/retreat-import.md).
 export const retreats: Retreat[] = [
   {
     id: "r1",
@@ -19,8 +22,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Luxury suite", "Twice-daily yoga", "Chef-led meals", "Airport transfer"],
     exclusions: ["Flights", "Travel insurance", "Spa add-ons"],
     teacher: "Maya Elif",
-    rating: 4.9,
-    reviewCount: 128,
     images: [
       IMAGES.aegeanClarityBodrum,
       "/images/retreat-2.svg",
@@ -62,8 +63,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Surf equipment", "Daily yoga", "Boutique hotel stay", "Breakfast + dinner"],
     exclusions: ["Flights", "Alcohol", "Private lessons"],
     teacher: "Can Yilmaz",
-    rating: 4.8,
-    reviewCount: 94,
     images: [
       IMAGES.fethiyeSurfYoga,
       "/images/retreat-6.svg",
@@ -105,8 +104,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Private/shared room options", "Daily classes", "Nutrition program"],
     exclusions: ["Flights", "Personal shopping"],
     teacher: "Selin Aras",
-    rating: 4.95,
-    reviewCount: 76,
     images: [
       IMAGES.antalyaWomensRetreat,
       "/images/retreat-10.svg",
@@ -148,8 +145,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Luxury room", "Partner sessions", "Breakfast + dinner", "Transfer"],
     exclusions: ["Flights", "Alcoholic beverages"],
     teacher: "Leyla & Emre",
-    rating: 4.9,
-    reviewCount: 61,
     images: [
       IMAGES.gocekCouplesRetreat,
       "/images/retreat-2.svg",
@@ -191,8 +186,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Program meals", "Daily therapies", "Lab consultation"],
     exclusions: ["Flights", "Personal supplements"],
     teacher: "Dr. Aylin Demir",
-    rating: 4.85,
-    reviewCount: 84,
     images: [
       IMAGES.izmirDetoxRetreat,
       "/images/retreat-6.svg",
@@ -234,8 +227,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Masterclasses", "Printed manuals", "Luxury villa stay"],
     exclusions: ["Flights", "Certification fees"],
     teacher: "Anya Rao",
-    rating: 4.97,
-    reviewCount: 55,
     images: [
       IMAGES.kasLuxuryIntensive,
       "/images/retreat-10.svg",
@@ -277,8 +268,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Workspace access", "Daily classes", "Brunch"],
     exclusions: ["Flights", "Private coaching"],
     teacher: "Derya Koc",
-    rating: 4.7,
-    reviewCount: 111,
     images: [
       IMAGES.antalyaNomadResidency,
       "/images/retreat-2.svg",
@@ -320,8 +309,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Cave suite stay", "Daily classes", "Wellness meals"],
     exclusions: ["Flights", "Balloon ride ticket"],
     teacher: "Ozan Kaya",
-    rating: 4.88,
-    reviewCount: 67,
     images: [
       IMAGES.cappadociaYogaRetreat,
       "/images/retreat-6.svg",
@@ -363,8 +350,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Daily yoga", "Sea-view room", "Meals"],
     exclusions: ["Flights", "Alcohol"],
     teacher: "Ipek Tuna",
-    rating: 4.75,
-    reviewCount: 49,
     images: [
       IMAGES.datcaSeasideRetreat,
       "/images/retreat-10.svg",
@@ -406,8 +391,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Cabin suite", "All meals", "Daily classes", "Boat excursions"],
     exclusions: ["Flights", "Premium beverages"],
     teacher: "Nora Deniz",
-    rating: 4.99,
-    reviewCount: 38,
     images: [
       IMAGES.hero,
       "/images/retreat-2.svg",
@@ -449,8 +432,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Hotel stay", "Daily treatments", "Meals"],
     exclusions: ["Flights", "Extra excursions"],
     teacher: "Rina Kantar",
-    rating: 4.86,
-    reviewCount: 73,
     images: [
       IMAGES.aegeanClarityBodrum,
       "/images/retreat-6.svg",
@@ -492,8 +473,6 @@ export const retreats: Retreat[] = [
     inclusions: ["Shared/private room", "Classes", "Brunch + dinner"],
     exclusions: ["Flights", "Personal shopping"],
     teacher: "Burcu Tan",
-    rating: 4.72,
-    reviewCount: 58,
     images: [
       IMAGES.generalYogaTurkey,
       "/images/retreat-10.svg",

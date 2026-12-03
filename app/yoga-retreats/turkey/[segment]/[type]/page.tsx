@@ -141,7 +141,7 @@ export default async function CityTypePage({ params }: Props) {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <AffiliateButton label="See All Options on BookRetreats" size="lg" />
+          <AffiliateButton label="See All Options on BookYogaRetreats" size="lg" />
         </div>
       </section>
 

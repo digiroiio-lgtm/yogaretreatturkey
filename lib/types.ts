@@ -30,8 +30,18 @@ export type Guide = {
   updatedAt?: string;
 };
 
+/** Where an imported retreat's data comes from. Retreats without a source are placeholders. */
+export type RetreatSource = {
+  provider: "BookYogaRetreats";
+  /** Full listing URL on bookyogaretreats.com (without affiliate parameters). */
+  url: string;
+  /** Date the data was last checked against the partner listing (YYYY-MM-DD). */
+  lastChecked: string;
+};
+
 export type Retreat = {
   id: string;
+  source?: RetreatSource;
   slug: string;
   title: string;
   shortDescription: string;
@@ -46,8 +56,9 @@ export type Retreat = {
   inclusions: string[];
   exclusions: string[];
   teacher: string;
-  rating: number;
-  reviewCount: number;
+  /** Guest rating as shown on the partner listing. Only set for imported retreats — never invent it. */
+  rating?: number;
+  reviewCount?: number;
   images: string[];
   accommodationType: string;
   tags: string[];

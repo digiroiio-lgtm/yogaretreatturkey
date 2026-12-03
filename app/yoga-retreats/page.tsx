@@ -115,7 +115,7 @@ export default function YogaRetreatsPage() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <AffiliateButton label="See More Retreats on BookRetreats" size="lg" />
+          <AffiliateButton label="See More Retreats on BookYogaRetreats" size="lg" />
         </div>
       </section>
 

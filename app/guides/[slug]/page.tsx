@@ -90,7 +90,7 @@ export default async function GuidePage({ params }: Props) {
         <p className="text-sm text-stone-600 mb-4">
           Compare hand-picked yoga retreats in Turkey, with per-person prices and clear inclusions.
         </p>
-        <AffiliateButton label="Browse Retreats on BookRetreats" />
+        <AffiliateButton label="Browse Retreats on BookYogaRetreats" />
       </div>
 
       <article className="mt-10 space-y-10">
@@ -108,7 +108,7 @@ export default async function GuidePage({ params }: Props) {
           Use our AI match tool to get a shortlist based on your dates, budget and style.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <AffiliateButton label="Book on BookRetreats" variant="outline" />
+          <AffiliateButton label="Book on BookYogaRetreats" variant="outline" />
           <Link
             href="/match"
             className="inline-flex items-center rounded-full border border-stone-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-stone-800"

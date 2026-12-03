@@ -39,9 +39,9 @@ export default function AboutPage() {
 
         <h2 className="pt-2 text-2xl font-semibold text-stone-900">How the site makes money</h2>
         <p>
-          Booking links on this site are affiliate links to our partner BookRetreats. If you book through them we may
+          Booking links on this site are affiliate links to our partner BookYogaRetreats. If you book through them we may
           earn a commission at no extra cost to you. We do not take payments ourselves, and the retreat host and
-          BookRetreats set final prices, availability and cancellation terms — always confirm them before you book.
+          BookYogaRetreats set final prices, availability and cancellation terms — always confirm them before you book.
         </p>
 
         <h2 className="pt-2 text-2xl font-semibold text-stone-900">Contact</h2>

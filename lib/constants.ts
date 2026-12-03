@@ -137,11 +137,11 @@ export const HOMEPAGE_COMPARISON_SLUGS = [
 
 // Selection criteria shown in the E-E-A-T "How We Select" block
 export const SELECTION_CRITERIA = [
-  { label: "Accommodation quality", detail: "We inspect room standards, cleanliness, privacy, and amenities." },
-  { label: "Instructor experience", detail: "Every teacher is verified for credentials, lineage, and teaching continuity." },
-  { label: "Guest reviews", detail: "Only retreats with a sustained 4.6+ rating from verified bookings qualify." },
-  { label: "Location & environment", detail: "Setting, safety, accessibility, and natural surroundings are assessed on-site or via trusted hosts." },
-  { label: "Overall experience quality", detail: "From arrival to departure — we evaluate service touchpoints, meal quality, and holistic flow." }
+  { label: "Accommodation", detail: "Room type, privacy and amenities as described and photographed on the listing." },
+  { label: "Teacher credentials", detail: "Named lead teachers with stated training (e.g. Yoga Alliance RYT 200/500) and teaching experience." },
+  { label: "Guest reviews", detail: "Rating and number of guest reviews on the BookYogaRetreats listing, where available." },
+  { label: "Location & access", detail: "Setting, nearest airport and transfer time, and the best season to go." },
+  { label: "Value for money", detail: "What is included in the per-person price: meals, classes, transfers and excursions." }
 ];
 
 // Price tiers shown in the pricing transparency block

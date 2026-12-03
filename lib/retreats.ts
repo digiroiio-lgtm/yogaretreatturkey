@@ -2,6 +2,9 @@ import { retreats } from "@/lib/data/retreats";
 import { CITY_LOCATION_MAP, RETREAT_TYPES } from "@/lib/constants";
 import { Retreat } from "@/lib/types";
 
+/** Retreats imported from a real partner listing. Placeholders (no `source`) are excluded. */
+export const getVerifiedRetreats = () => retreats.filter((retreat) => retreat.source);
+
 export const getFeaturedRetreats = () => retreats.filter((retreat) => retreat.featured);
 
 export const getRetreatBySlug = (slug: string) => retreats.find((retreat) => retreat.slug === slug);

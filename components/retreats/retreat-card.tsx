@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { formatPrice } from "@/lib/retreats";
 import { Retreat } from "@/lib/types";
-import { AFFILIATE_URL } from "@/lib/affiliate";
+import { AFFILIATE_REL, bookingUrl } from "@/lib/affiliate";
 import { MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -58,9 +58,9 @@ export function RetreatCard({ retreat }: { retreat: Retreat }) {
 
         <div className="flex gap-2 pt-1">
           <a
-            href={AFFILIATE_URL}
+            href={bookingUrl(retreat)}
             target="_blank"
-            rel="nofollow sponsored"
+            rel={AFFILIATE_REL}
             className="flex-1 rounded-full bg-stone-900 py-2 text-center text-sm font-medium text-white transition hover:bg-stone-700"
           >
             Check Availability

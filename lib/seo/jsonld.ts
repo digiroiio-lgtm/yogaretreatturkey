@@ -1,6 +1,6 @@
 import { siteConfig } from "@/lib/site";
 import type { BlogPost, Guide, Retreat } from "@/lib/types";
-import { AFFILIATE_URL } from "@/lib/affiliate";
+import { bookingUrl } from "@/lib/affiliate";
 
 type Json = Record<string, unknown>;
 
@@ -138,7 +138,7 @@ export function tripLd(retreat: Retreat): Json {
     provider: { "@id": ids.organization() },
     offers: {
       "@type": "Offer",
-      url: AFFILIATE_URL,
+      url: bookingUrl(retreat),
       price: retreat.price,
       priceCurrency: retreat.currency,
       availability: "https://schema.org/InStock",

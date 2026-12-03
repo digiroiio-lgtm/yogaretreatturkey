@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { AFFILIATE_REL, AFFILIATE_URL } from "@/lib/affiliate";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { navLinks } from "@/lib/constants";
@@ -32,9 +33,9 @@ export function Navbar() {
             </Link>
           ))}
           <a
-            href="https://bookretreats.com/s/yoga-retreats/turkey?a=fwfncwdpylkdjfqemjuf"
+            href={AFFILIATE_URL}
             target="_blank"
-            rel="nofollow sponsored"
+            rel={AFFILIATE_REL}
             className="rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-stone-700"
           >
             Book Retreat
@@ -64,9 +65,9 @@ export function Navbar() {
               </Link>
             ))}
             <a
-              href="https://bookretreats.com/s/yoga-retreats/turkey?a=fwfncwdpylkdjfqemjuf"
+              href={AFFILIATE_URL}
               target="_blank"
-              rel="nofollow sponsored"
+              rel={AFFILIATE_REL}
               className="mt-2 rounded-full bg-stone-900 px-4 py-2 text-center text-sm font-medium text-white"
               onClick={() => setOpen(false)}
             >

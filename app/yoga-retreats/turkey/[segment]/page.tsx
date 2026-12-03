@@ -209,9 +209,9 @@ export default async function SegmentPage({ params }: Props) {
           ))}
         </div>
         <div className="mt-10 flex flex-col items-center gap-4">
-          <AffiliateButton label="See More Retreats on BookRetreats" size="lg" />
+          <AffiliateButton label="See More Retreats on BookYogaRetreats" size="lg" />
           <p className="text-xs text-stone-400">
-            Booking links are affiliate partnerships with BookRetreats.
+            Booking links are affiliate partnerships with BookYogaRetreats.
           </p>
         </div>
       </section>

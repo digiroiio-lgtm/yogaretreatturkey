@@ -1,8 +1,10 @@
-import { AFFILIATE_URL } from "@/lib/affiliate";
+import { AFFILIATE_REL, AFFILIATE_URL } from "@/lib/affiliate";
 import { ExternalLink } from "lucide-react";
 
 type AffiliateButtonProps = {
   label?: string;
+  /** Affiliate URL to open; defaults to the partner's Turkey overview page. */
+  href?: string;
   variant?: "primary" | "secondary" | "outline";
   className?: string;
   size?: "sm" | "md" | "lg";
@@ -22,15 +24,16 @@ const sizeClasses = {
 
 export function AffiliateButton({
   label = "Book Now",
+  href = AFFILIATE_URL,
   variant = "primary",
   className = "",
   size = "md"
 }: AffiliateButtonProps) {
   return (
     <a
-      href={AFFILIATE_URL}
+      href={href}
       target="_blank"
-      rel="nofollow sponsored"
+      rel={AFFILIATE_REL}
       className={`inline-flex items-center gap-2 rounded-full font-medium transition ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
     >
       {label}

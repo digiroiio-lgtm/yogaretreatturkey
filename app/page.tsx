@@ -17,7 +17,7 @@ import { IMAGES, BLUR_DATA_URL } from "@/lib/images";
 export const metadata: Metadata = {
   title: "Best Yoga Retreats in Turkey 2026 | Compare Prices & Locations",
   description:
-    "Find the best yoga retreats in Turkey — compare prices, locations and styles across Bodrum, Fethiye, Antalya and Cappadocia. 2,300+ verified reviews. Free cancellation options.",
+    "Find the best yoga retreats in Turkey — compare prices, locations and styles across Bodrum, Fethiye, Antalya and Cappadocia. Per-person prices and inclusions upfront.",
   alternates: { canonical: "/" }
 };
 
@@ -25,12 +25,12 @@ const faqs = [
   {
     question: "How curated are the retreats?",
     answer:
-      "Every listing is manually reviewed for host quality, accommodation standards, teaching credentials, and guest support before going live."
+      "We shortlist retreats listed on BookYogaRetreats by teacher credentials, accommodation, location, inclusions and guest feedback on the listing. We do not accept payment for placement."
   },
   {
     question: "How do I book a retreat?",
     answer:
-      "Bookings are completed on our partner site, BookRetreats, where you can check live availability and the exact cancellation terms for each retreat. This site does not take payments."
+      "Bookings are completed on our partner site, BookYogaRetreats, where you can check live availability and the exact cancellation terms for each retreat. This site does not take payments."
   },
   {
     question: "Do you only list Turkey retreats?",
@@ -49,8 +49,9 @@ const posts = getFeaturedPosts().slice(0, 3);
 
 // Derived stats computed from actual retreat data (module-level = computed once at build time)
 const retreatCount = retreats.length;
-const avgRating = (retreats.reduce((sum, r) => sum + r.rating, 0) / retreats.length).toFixed(1);
-const totalReviews = retreats.reduce((sum, r) => sum + r.reviewCount, 0);
+const minPrice = Math.min(...retreats.map((r) => r.price));
+const maxPrice = Math.max(...retreats.map((r) => r.price));
+const destinationCount = CITIES.length;
 
 // Comparison table retreats derived from the retreats data source using the slug list in constants
 const comparisonRetreats = HOMEPAGE_COMPARISON_SLUGS
@@ -75,11 +76,11 @@ export default function Home() {
           <div className="flex flex-col gap-2 text-sm text-stone-700">
             <span className="flex items-center gap-2">
               <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
-              2,300+ verified reviews
+              Per-person prices shown upfront
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
-              Free cancellation options
+              Cancellation terms on every listing
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
@@ -126,9 +127,9 @@ export default function Home() {
       <section className="mx-auto w-full max-w-7xl px-4 pb-10 md:px-6">
         <QuickAnswer label="Yoga retreats in Turkey at a glance">
           Yoga retreats in Turkey typically run 4–8 days from April to October and cost roughly $1,200–$3,200 per
-          person including accommodation and meals. The main regions are Antalya, Muğla (Bodrum, Fethiye, Datça),
+          person including accommodation and meals. The main regions are Fethiye, Bodrum, Antalya, Kaş,
           Izmir (Alaçatı) and Cappadocia. This site is an independent guide; bookings are completed on partner site
-          BookRetreats.
+          BookYogaRetreats.
         </QuickAnswer>
       </section>
 
@@ -239,7 +240,7 @@ export default function Home() {
                     <td className="px-5 py-4">{row.locationArea}</td>
                     <td className="px-5 py-4 font-medium">{formatPrice(row.price, row.currency)}</td>
                     <td className="px-5 py-4">{row.duration} days</td>
-                    <td className="px-5 py-4 text-amber-600 font-medium">{row.rating.toFixed(2)} ★</td>
+                    <td className="px-5 py-4 text-amber-600 font-medium">{row.rating ? `${row.rating.toFixed(1)} ★` : "—"}</td>
                     <td className="px-5 py-4 text-stone-500">{row.yogaStyle}</td>
                   </tr>
                 ))}
@@ -261,7 +262,7 @@ export default function Home() {
             <SectionHeader
               eyebrow="Our editorial standard"
               title="How We Select the Best Yoga Retreats in Turkey"
-              description="Every retreat on this platform is manually reviewed before it appears. We do not list on volume — we list on quality."
+              description="We compare a short list of retreats instead of listing everything. These are the criteria we use."
             />
             <ul className="mt-8 space-y-4">
               {SELECTION_CRITERIA.map((item) => (
@@ -278,15 +279,17 @@ export default function Home() {
           <div className="mt-10 md:mt-0 grid gap-4">
             <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6">
               <p className="text-3xl font-semibold text-stone-900">{retreatCount}</p>
-              <p className="text-sm text-stone-600 mt-1">Curated retreats — every listing hand-reviewed</p>
+              <p className="text-sm text-stone-600 mt-1">Retreats compared side by side</p>
             </div>
             <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6">
-              <p className="text-3xl font-semibold text-stone-900">{avgRating}</p>
-              <p className="text-sm text-stone-600 mt-1">Average guest rating across all retreats</p>
+              <p className="text-3xl font-semibold text-stone-900">{destinationCount}</p>
+              <p className="text-sm text-stone-600 mt-1">Destinations across Turkey</p>
             </div>
             <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6">
-              <p className="text-3xl font-semibold text-stone-900">{totalReviews.toLocaleString()}+</p>
-              <p className="text-sm text-stone-600 mt-1">Verified guest reviews from real bookings</p>
+              <p className="text-3xl font-semibold text-stone-900">
+                {formatPrice(minPrice, "USD")}–{formatPrice(maxPrice, "USD")}
+              </p>
+              <p className="text-sm text-stone-600 mt-1">Per-person price range of listed retreats</p>
             </div>
           </div>
         </div>

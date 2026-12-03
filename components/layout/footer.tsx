@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AFFILIATE_REL, AFFILIATE_URL } from "@/lib/affiliate";
 import { CITIES, CATEGORIES } from "@/lib/constants";
 import { getTop10Href } from "@/lib/data/top10-pages";
 
@@ -27,13 +28,13 @@ export function Footer() {
         <div className="space-y-3 md:col-span-2">
           <p className="text-xs uppercase tracking-[0.2em] text-stone-500">Yoga Retreat Turkey</p>
           <p className="max-w-md text-sm leading-relaxed text-stone-700">
-            Independent directory and guide to yoga retreats in Turkey. Retreat links are affiliate partnerships with BookRetreats.
+            Independent directory and guide to yoga retreats in Turkey. Retreat links are affiliate partnerships with BookYogaRetreats.
           </p>
           <div className="pt-2">
             <a
-              href="https://bookretreats.com/s/yoga-retreats/turkey?a=fwfncwdpylkdjfqemjuf"
+              href={AFFILIATE_URL}
               target="_blank"
-              rel="nofollow sponsored"
+              rel={AFFILIATE_REL}
               className="inline-flex items-center rounded-full bg-stone-900 px-5 py-2 text-sm font-medium text-white transition hover:bg-stone-700"
             >
               Browse All Retreats
@@ -101,7 +102,7 @@ export function Footer() {
 
       <div className="border-t border-stone-200 px-4 py-4 md:px-6">
         <p className="text-xs text-stone-400 text-center">
-          © 2026 Yoga Retreat Turkey. Retreat links are affiliate partnerships with BookRetreats.
+          © 2026 Yoga Retreat Turkey. Retreat links are affiliate partnerships with BookYogaRetreats.
         </p>
       </div>
     </footer>
