@@ -27,8 +27,7 @@ export function Footer() {
         <div className="space-y-3 md:col-span-2">
           <p className="text-xs uppercase tracking-[0.2em] text-stone-500">Yoga Retreat Turkey</p>
           <p className="max-w-md text-sm leading-relaxed text-stone-700">
-            Curated luxury yoga retreats in Turkey, paired with AI-powered matching and trusted hosts.
-            Over 2,300 verified reviews. Free cancellation available.
+            Independent directory and guide to yoga retreats in Turkey. Retreat links are affiliate partnerships with BookRetreats.
           </p>
           <div className="pt-2">
             <a

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllGuides } from "@/lib/blog";
+import { buildMetadata } from "@/lib/seo/metadata";
 import { AffiliateButton } from "@/components/ui/affiliate-button";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { Clock, BookOpen } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Yoga Retreat Guides | Complete Beginner & Planning Guides",
+export const metadata: Metadata = buildMetadata({
+  title: "Yoga Retreat Guides: First-Timer & Planning Guides",
   description:
-    "Comprehensive guides for yoga retreat travellers — from first-timer preparation to what to expect on arrival. Expert advice backed by thousands of retreat experiences.",
-  alternates: { canonical: "/guides" }
-};
+    "Practical guides for yoga retreat travellers — first-timer preparation, what to pack and what to expect on a retreat in Turkey.",
+  path: "/guides"
+});
 
 export default function GuidesPage() {
   const guides = getAllGuides();
@@ -28,6 +29,7 @@ export default function GuidesPage() {
         </p>
       </div>
 
+      <h2 className="sr-only">All guides</h2>
       <div className="grid gap-8 md:grid-cols-2">
         {guides.map((guide) => (
           <article
@@ -67,7 +69,7 @@ export default function GuidesPage() {
       </div>
 
       <div className="mt-16 rounded-3xl border border-stone-200 bg-stone-900 p-8 text-white text-center">
-        <h3 className="text-2xl font-semibold">Ready to book your first retreat?</h3>
+        <h2 className="text-2xl font-semibold">Ready to book your first retreat?</h2>
         <p className="mt-2 text-stone-300">Browse curated retreats matched to your goals and budget.</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <AffiliateButton label="Browse Retreats" variant="outline" size="lg" />

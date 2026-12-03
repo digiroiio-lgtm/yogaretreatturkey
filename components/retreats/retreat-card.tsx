@@ -1,12 +1,11 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { UrgencyBadge } from "@/components/ui/urgency-badge";
 import { OptimizedImage } from "@/components/ui/optimized-image";
 import { formatPrice } from "@/lib/retreats";
 import { Retreat } from "@/lib/types";
 import { AFFILIATE_URL } from "@/lib/affiliate";
-import { MapPin, Star } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
@@ -20,7 +19,7 @@ export function RetreatCard({ retreat }: { retreat: Retreat }) {
       <div className="relative h-52 overflow-hidden">
         <OptimizedImage
           src={retreat.images[0]}
-          alt={`${retreat.title} yoga retreat in ${retreat.locationArea} Turkey`}
+          alt={`${retreat.title} — ${retreat.yogaStyle} yoga retreat in ${retreat.locationArea}, Turkey`}
           fill
           className="object-cover transition duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -55,14 +54,6 @@ export function RetreatCard({ retreat }: { retreat: Retreat }) {
           <Badge>{retreat.yogaStyle}</Badge>
           <Badge>{retreat.duration} days</Badge>
           <Badge>{retreat.accommodationType}</Badge>
-        </div>
-
-        <div className="flex items-center justify-between text-sm">
-          <p className="flex items-center gap-1 text-stone-700">
-            <Star size={14} className="fill-amber-400 text-amber-400" />
-            {retreat.rating.toFixed(2)} ({retreat.reviewCount})
-          </p>
-          <UrgencyBadge type={retreat.featured ? "viewing" : "limited"} />
         </div>
 
         <div className="flex gap-2 pt-1">

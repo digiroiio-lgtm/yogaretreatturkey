@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site";
 const SITE_LAUNCH = "2026-01-15";
 const TOP10_CREATED = "2026-04-15";
 
-// Core static pages — /match and /hosts are intentionally excluded (noindex utility pages).
+// Core static pages. /match, /hosts, /contact and the placeholder legal pages are noindex and intentionally excluded.
 const CORE_PAGES = [
   { path: "", priority: 1.0, lastModified: SITE_LAUNCH },
   { path: "/yoga-retreats/turkey", priority: 0.9, lastModified: SITE_LAUNCH },
@@ -16,10 +16,6 @@ const CORE_PAGES = [
   { path: "/guides", priority: 0.7, lastModified: SITE_LAUNCH },
   { path: "/host-a-yoga-retreat-in-turkey", priority: 0.8, lastModified: "2026-09-05" },
   { path: "/about", priority: 0.4, lastModified: SITE_LAUNCH },
-  { path: "/contact", priority: 0.4, lastModified: SITE_LAUNCH },
-  { path: "/privacy", priority: 0.3, lastModified: SITE_LAUNCH },
-  { path: "/terms", priority: 0.3, lastModified: SITE_LAUNCH },
-  { path: "/cancellation-policy", priority: 0.3, lastModified: SITE_LAUNCH }
 ];
 
 export function GET() {

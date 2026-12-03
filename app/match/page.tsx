@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo/metadata";
 import { AIMatchInterface } from "@/components/forms/ai-match-interface";
 
-export const metadata: Metadata = {
-  title: "AI Concierge Match",
-  description: "Share your preferences and receive personalized retreat matches powered by our AI concierge logic.",
-  alternates: { canonical: "/match" },
-  robots: { index: false, follow: true }
-};
+export const metadata: Metadata = buildMetadata({
+  title: "AI Retreat Match",
+  description: "Share your preferences and get a shortlist of yoga retreats in Turkey ranked by budget, dates and style.",
+  path: "/match",
+  noindex: true
+});
 
 export default function MatchPage() {
   return (

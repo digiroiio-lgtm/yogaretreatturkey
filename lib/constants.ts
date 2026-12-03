@@ -19,10 +19,10 @@ export const retreatStyles = [
 ];
 
 export const trustPoints = [
-  "✓ 4.7 avg rating · 2,300+ reviews",
-  "✓ Curated & verified retreats",
-  "✓ Free cancellation options",
-  "✓ Airport pickup available"
+  "✓ Hand-picked retreat listings",
+  "✓ Transparent per-person pricing",
+  "✓ Cancellation terms vary by host",
+  "✓ Airport transfer on selected retreats"
 ];
 
 export const CITIES = [
@@ -59,6 +59,14 @@ export const CITIES = [
     nearestAirport: "Dalaman (DLM)",
     transferTime: "2h 30m",
     season: "April–October"
+  },
+  {
+    slug: "izmir",
+    name: "Izmir",
+    description: "Aegean countryside farms and the laid-back Alaçatı coast, close to Izmir's airport.",
+    nearestAirport: "Izmir (ADB)",
+    transferTime: "45–75 min",
+    season: "May–October"
   },
   {
     slug: "cappadocia",
@@ -112,6 +120,7 @@ export const CITY_LOCATION_MAP: Record<string, string[]> = {
   fethiye: ["Fethiye", "Oludeniz", "Gocek"],
   bodrum: ["Bodrum Peninsula", "Bodrum Coast", "Datca"],
   kas: ["Kas"],
+  izmir: ["Izmir Countryside", "Alacati"],
   cappadocia: ["Cappadocia"],
   istanbul: ["Istanbul"]
 };
@@ -155,14 +164,6 @@ export const PRICE_TIERS = [
     description: "Boutique villas, yacht experiences, private transfers, personalised programs, and premium teaching.",
     badge: "Premium"
   }
-];
-
-// Trust signals shown in the homepage trust block
-export const TRUST_SIGNALS = [
-  { icon: "✔", label: "Real guest reviews", detail: "Every review is from a verified booking — no anonymous submissions." },
-  { icon: "✔", label: "Verified hosts only", detail: "All retreat hosts are vetted before listing. We remove listings that fall below standards." },
-  { icon: "✔", label: "Secure booking partners", detail: "Reservations are processed through trusted, PCI-compliant booking platforms." },
-  { icon: "✔", label: "Free cancellation options", detail: "Most retreats offer flexible cancellation — clearly shown before you book." }
 ];
 
 // Internal SEO links shown in the homepage hub block and the Top 10 Turkey page.

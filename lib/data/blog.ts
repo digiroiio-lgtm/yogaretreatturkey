@@ -44,7 +44,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Are yoga retreats in Turkey safe?",
         answer:
-          "Yes. Turkey's primary retreat regions — Antalya, Muğla, and Cappadocia — are well-established tourism areas with strong safety records. Our curated retreats are all at verified properties with documented guest satisfaction."
+          "Yes. Turkey's primary retreat regions — Antalya, Muğla, and Cappadocia — are well-established tourism areas with strong safety records. We hand-pick the retreats we list, but always check recent guest feedback and the host's details before booking."
       },
       {
         question: "Do I need prior yoga experience for a Turkey retreat?",
@@ -111,7 +111,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "Is it cheaper to book a yoga retreat in Turkey directly or through a platform?",
         answer:
-          "Booking through a curated platform provides price transparency, verified reviews, and cancellation protection. Direct bookings may occasionally be marginally cheaper but carry more risk. We recommend using a trusted platform for your first Turkey retreat."
+          "Booking through a curated platform typically provides price transparency, guest reviews, and clearly stated cancellation terms. Direct bookings may occasionally be marginally cheaper but carry more risk. We recommend using a trusted platform for your first Turkey retreat."
       },
       {
         question: "Are there budget yoga retreats in Turkey under $1,000?",
@@ -167,7 +167,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: "Booking Safety: How to Avoid Unreliable Retreats",
-        body: "The most practical safety measure for a yoga retreat traveller is booking through a vetted platform. Unverified retreats can misrepresent their facilities, teacher credentials, and safety standards. Our platform manually reviews every retreat for host legitimacy, accommodation standards, teacher qualifications, and guest support capability before listing. We recommend always reading recent reviews, confirming cancellation policies in writing, and ensuring you have a clear contact for the retreat host before travelling."
+        body: "The most practical safety measure for a yoga retreat traveller is booking through a vetted platform. Unverified retreats can misrepresent their facilities, teacher credentials, and safety standards. We hand-pick the retreats we list, looking at host details, accommodation standards and teacher qualifications. We recommend always reading recent reviews, confirming cancellation policies in writing, and ensuring you have a clear contact for the retreat host before travelling."
       }
     ],
     faqs: [

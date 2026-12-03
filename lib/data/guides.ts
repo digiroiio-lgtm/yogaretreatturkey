@@ -58,7 +58,8 @@ export const guides: Guide[] = [
       }
     ],
     coverImage: IMAGES.antalyaWomensRetreat,
-    readTime: 8
+    readTime: 8,
+    publishedAt: "2026-01-20"
   },
   {
     slug: "what-to-expect-yoga-retreat",
@@ -116,7 +117,8 @@ export const guides: Guide[] = [
       }
     ],
     coverImage: IMAGES.generalYogaTurkey,
-    readTime: 9
+    readTime: 9,
+    publishedAt: "2026-02-05"
   },
   {
     slug: "how-to-choose-yoga-retreat",
@@ -174,7 +176,8 @@ export const guides: Guide[] = [
       }
     ],
     coverImage: IMAGES.kasLuxuryIntensive,
-    readTime: 10
+    readTime: 10,
+    publishedAt: "2026-04-20"
   },
   {
     slug: "yoga-retreat-pricing-guide",
@@ -232,7 +235,8 @@ export const guides: Guide[] = [
       }
     ],
     coverImage: IMAGES.gocekCouplesRetreat,
-    readTime: 9
+    readTime: 9,
+    publishedAt: "2026-04-20"
   },
   {
     slug: "yoga-retreat-levels-explained",
@@ -290,6 +294,7 @@ export const guides: Guide[] = [
       }
     ],
     coverImage: IMAGES.cappadociaYogaRetreat,
-    readTime: 8
+    readTime: 8,
+    publishedAt: "2026-04-20"
   }
 ];

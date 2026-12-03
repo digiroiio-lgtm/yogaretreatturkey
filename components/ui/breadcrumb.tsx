@@ -1,20 +1,11 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbLd } from "@/lib/seo/jsonld";
 
 export type BreadcrumbItem = { label: string; href?: string };
 
 export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.label,
-      ...(item.href ? { item: `https://yogaretreatturkey.com${item.href}` } : {})
-    }))
-  };
-
   return (
     <>
       <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-stone-500">
@@ -26,15 +17,12 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                 {item.label}
               </Link>
             ) : (
-              <span className="text-stone-800 font-medium">{item.label}</span>
+              <span aria-current="page" className="text-stone-800 font-medium">{item.label}</span>
             )}
           </span>
         ))}
       </nav>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <JsonLd data={breadcrumbLd(items)} />
     </>
   );
 }

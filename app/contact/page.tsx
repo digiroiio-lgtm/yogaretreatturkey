@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo/metadata";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import { siteConfig } from "@/lib/site";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Contact",
-  description: "Speak with our concierge team for retreat recommendations, booking questions, and host partnerships.",
-  alternates: { canonical: "/contact" }
-};
+  description: "Get in touch with Yoga Retreat Turkey.",
+  path: "/contact",
+  noindex: true
+});
 
 const items = [
   {

@@ -9,6 +9,7 @@ export type BlogPost = {
   faqs: { question: string; answer: string }[];
   author: { name: string; role: string; bio: string };
   publishedAt: string;
+  updatedAt?: string;
   readTime: number;
   category: string;
   tags: string[];
@@ -25,6 +26,8 @@ export type Guide = {
   faqs: { question: string; answer: string }[];
   coverImage: string;
   readTime: number;
+  publishedAt: string;
+  updatedAt?: string;
 };
 
 export type Retreat = {

@@ -1,6 +1,7 @@
 import { buildSitemapXml, SitemapEntry, xmlResponse } from "@/lib/sitemap-helpers";
 import { siteConfig } from "@/lib/site";
 import { CITIES, CATEGORIES } from "@/lib/constants";
+import { cityHasRetreats } from "@/lib/retreats";
 import { TOP10_PAGES } from "@/lib/data/top10-pages";
 
 // Tier 1 location slugs — highest traffic intent, highest priority.
@@ -16,7 +17,8 @@ export function GET() {
   const entries: SitemapEntry[] = [];
 
   // City hub pages (/yoga-retreats/turkey/[city])
-  for (const city of CITIES) {
+  // Destination pages without listed retreats are noindex, so they stay out of the sitemap.
+  for (const city of CITIES.filter((c) => cityHasRetreats(c.slug))) {
     entries.push({
       url: `${siteConfig.url}/yoga-retreats/turkey/${city.slug}`,
       lastModified: HUB_DATE,
