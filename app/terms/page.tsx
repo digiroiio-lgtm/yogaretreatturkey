@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = { title: "Terms", description: "Terms and conditions placeholder for Yoga Retreat Turkey.", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = buildMetadata({
+  title: "Terms & Conditions",
+  description: "Terms and conditions for Yoga Retreat Turkey.",
+  path: "/terms",
+  noindex: true
+});
 
 export default function TermsPage() {
   return (

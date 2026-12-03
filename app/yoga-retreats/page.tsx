@@ -6,19 +6,20 @@ import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { getFeaturedRetreats } from "@/lib/retreats";
 import { CITIES, CATEGORIES } from "@/lib/constants";
 import { MapPin } from "lucide-react";
+import { buildMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Yoga Retreats | Turkey, Bali, Portugal & Beyond",
+export const metadata: Metadata = buildMetadata({
+  title: "Yoga Retreats in Turkey: Destinations & Retreat Types",
   description:
-    "Browse curated yoga retreats worldwide. Filter by destination, style, budget, and date. Over 2,300 verified reviews. Free cancellation available.",
-  alternates: { canonical: "/yoga-retreats" }
-};
+    "Browse curated yoga retreats in Turkey by destination, style and budget — from Aegean cliff villas to Cappadocia cave stays.",
+  path: "/yoga-retreats"
+});
 
 const faqs = [
   {
     question: "How are retreats selected for this platform?",
     answer:
-      "Every retreat is manually reviewed for host credentials, accommodation standards, teaching quality, and guest support. We verify reviews and conduct ongoing quality checks."
+      "Every retreat is manually reviewed for host credentials, accommodation standards, teaching quality, and guest support. Final availability and pricing are confirmed on the booking platform."
   },
   {
     question: "Can I trust the prices shown?",
@@ -28,7 +29,7 @@ const faqs = [
   {
     question: "What if I want to cancel my booking?",
     answer:
-      "Cancellation policies vary by retreat. Many offer free cancellation up to 30 days before start. Always check the specific retreat's policy before booking."
+      "Cancellation policies vary by retreat. Some offer free cancellation windows, others do not. Always check the specific retreat's policy before booking."
   }
 ];
 
@@ -39,7 +40,7 @@ export default function YogaRetreatsPage() {
     <div>
       <section className="bg-[#f5f0ea] border-b border-stone-200">
         <div className="mx-auto w-full max-w-7xl px-4 py-16 md:px-6 md:py-20">
-          <p className="text-xs uppercase tracking-[0.25em] text-stone-500">Verified & curated</p>
+          <p className="text-xs uppercase tracking-[0.25em] text-stone-500">Hand-picked listings</p>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight text-stone-900 md:text-5xl">
             Yoga Retreats for Every Intention
           </h1>
@@ -57,10 +58,9 @@ export default function YogaRetreatsPage() {
             </Link>
           </div>
           <div className="mt-8 flex flex-wrap gap-4 text-sm text-stone-600">
-            <span>✓ 2,300+ verified reviews</span>
-            <span>✓ 4.7 avg rating</span>
-            <span>✓ Free cancellation options</span>
-            <span>✓ Airport pickup available</span>
+            <span>✓ Hand-picked listings</span>
+            <span>✓ Per-person pricing</span>
+            <span>✓ Cancellation terms vary by retreat</span>
           </div>
         </div>
       </section>
@@ -90,7 +90,7 @@ export default function YogaRetreatsPage() {
 
       <section className="border-y border-stone-200 bg-stone-50">
         <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-6">
-          <h3 className="text-2xl font-semibold text-stone-900 mb-8">Browse by Category</h3>
+          <h2 className="text-2xl font-semibold text-stone-900 mb-8">Browse by Category</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {CATEGORIES.map((cat) => (
               <Link
@@ -107,8 +107,8 @@ export default function YogaRetreatsPage() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 py-16 md:px-6">
-        <h3 className="text-2xl font-semibold text-stone-900 mb-2">Editor&apos;s Top Picks</h3>
-        <p className="text-stone-600 mb-8">Highest-rated retreats across Turkey, verified by our curation team.</p>
+        <h2 className="text-2xl font-semibold text-stone-900 mb-2">Editor&apos;s Top Picks</h2>
+        <p className="text-stone-600 mb-8">Editor-selected retreats across Turkey.</p>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {featured.map((retreat) => (
             <RetreatCard key={retreat.id} retreat={retreat} />
@@ -120,7 +120,7 @@ export default function YogaRetreatsPage() {
       </section>
 
       <section className="mx-auto w-full max-w-4xl px-4 py-12 md:px-6">
-        <h3 className="text-2xl font-semibold text-stone-900 mb-8 text-center">Common Questions</h3>
+        <h2 className="text-2xl font-semibold text-stone-900 mb-8 text-center">Common Questions</h2>
         <FAQAccordion items={faqs} />
       </section>
     </div>

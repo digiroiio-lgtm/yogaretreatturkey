@@ -57,7 +57,6 @@ export function RetreatsListing({ retreats }: { retreats: Retreat[] }) {
 
     return result.sort((a, b) => {
       if (sortBy === "price") return a.price - b.price;
-      if (sortBy === "rating") return b.rating - a.rating;
       if (sortBy === "upcoming") return new Date(a.dates[0]).getTime() - new Date(b.dates[0]).getTime();
       if (sortBy === "featured") return Number(b.featured) - Number(a.featured);
       return 0;
@@ -70,7 +69,7 @@ export function RetreatsListing({ retreats }: { retreats: Retreat[] }) {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-stone-900 md:text-4xl">Curated Turkey Retreats</h1>
           <p className="mt-2 max-w-2xl text-stone-600">
-            Discover premium retreats by style, budget, and timing — each verified for quality, safety, and host trust.
+            Discover premium retreats by style, budget, and timing — filtered from our hand-picked listings.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -87,7 +86,6 @@ export function RetreatsListing({ retreats }: { retreats: Retreat[] }) {
           >
             <option value="featured">Sort: Featured</option>
             <option value="price">Sort: Price (low to high)</option>
-            <option value="rating">Sort: Highest rated</option>
             <option value="upcoming">Sort: Upcoming date</option>
           </select>
         </div>

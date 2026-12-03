@@ -1,4 +1,5 @@
 import { Retreat } from "@/lib/types";
+import { IMAGES } from "@/lib/images";
 
 export const retreats: Retreat[] = [
   {
@@ -21,7 +22,7 @@ export const retreats: Retreat[] = [
     rating: 4.9,
     reviewCount: 128,
     images: [
-      "/images/retreat-1.svg",
+      IMAGES.aegeanClarityBodrum,
       "/images/retreat-2.svg",
       "/images/retreat-3.svg"
     ],
@@ -64,7 +65,7 @@ export const retreats: Retreat[] = [
     rating: 4.8,
     reviewCount: 94,
     images: [
-      "/images/retreat-5.svg",
+      IMAGES.fethiyeSurfYoga,
       "/images/retreat-6.svg",
       "/images/retreat-7.svg"
     ],
@@ -107,7 +108,7 @@ export const retreats: Retreat[] = [
     rating: 4.95,
     reviewCount: 76,
     images: [
-      "/images/retreat-9.svg",
+      IMAGES.antalyaWomensRetreat,
       "/images/retreat-10.svg",
       "/images/retreat-11.svg"
     ],
@@ -150,7 +151,7 @@ export const retreats: Retreat[] = [
     rating: 4.9,
     reviewCount: 61,
     images: [
-      "/images/retreat-1.svg",
+      IMAGES.gocekCouplesRetreat,
       "/images/retreat-2.svg",
       "/images/retreat-3.svg"
     ],
@@ -193,7 +194,7 @@ export const retreats: Retreat[] = [
     rating: 4.85,
     reviewCount: 84,
     images: [
-      "/images/retreat-5.svg",
+      IMAGES.izmirDetoxRetreat,
       "/images/retreat-6.svg",
       "/images/retreat-7.svg"
     ],
@@ -236,7 +237,7 @@ export const retreats: Retreat[] = [
     rating: 4.97,
     reviewCount: 55,
     images: [
-      "/images/retreat-9.svg",
+      IMAGES.kasLuxuryIntensive,
       "/images/retreat-10.svg",
       "/images/retreat-11.svg"
     ],
@@ -279,7 +280,7 @@ export const retreats: Retreat[] = [
     rating: 4.7,
     reviewCount: 111,
     images: [
-      "/images/retreat-1.svg",
+      IMAGES.antalyaNomadResidency,
       "/images/retreat-2.svg",
       "/images/retreat-3.svg"
     ],
@@ -322,7 +323,7 @@ export const retreats: Retreat[] = [
     rating: 4.88,
     reviewCount: 67,
     images: [
-      "/images/retreat-5.svg",
+      IMAGES.cappadociaYogaRetreat,
       "/images/retreat-6.svg",
       "/images/retreat-7.svg"
     ],
@@ -365,7 +366,7 @@ export const retreats: Retreat[] = [
     rating: 4.75,
     reviewCount: 49,
     images: [
-      "/images/retreat-9.svg",
+      IMAGES.datcaSeasideRetreat,
       "/images/retreat-10.svg",
       "/images/retreat-11.svg"
     ],
@@ -408,7 +409,7 @@ export const retreats: Retreat[] = [
     rating: 4.99,
     reviewCount: 38,
     images: [
-      "/images/retreat-1.svg",
+      IMAGES.hero,
       "/images/retreat-2.svg",
       "/images/retreat-3.svg"
     ],
@@ -451,7 +452,7 @@ export const retreats: Retreat[] = [
     rating: 4.86,
     reviewCount: 73,
     images: [
-      "/images/retreat-5.svg",
+      IMAGES.aegeanClarityBodrum,
       "/images/retreat-6.svg",
       "/images/retreat-7.svg"
     ],
@@ -494,7 +495,7 @@ export const retreats: Retreat[] = [
     rating: 4.72,
     reviewCount: 58,
     images: [
-      "/images/retreat-9.svg",
+      IMAGES.generalYogaTurkey,
       "/images/retreat-10.svg",
       "/images/retreat-11.svg"
     ],

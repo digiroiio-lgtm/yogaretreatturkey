@@ -1,6 +1,5 @@
 import { formatPrice } from "@/lib/retreats";
 import { AFFILIATE_URL } from "@/lib/affiliate";
-import { Shield, Clock } from "lucide-react";
 
 export function PricingWidget({
   price,
@@ -16,11 +15,6 @@ export function PricingWidget({
       <p className="text-sm text-stone-500">From</p>
       <p className="text-3xl font-semibold text-stone-900">{formatPrice(price, currency)}</p>
       <p className="mt-1 text-sm text-stone-600">for {duration} days · all meals included</p>
-
-      <div className="mt-2 flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">
-        <Clock size={12} />
-        <span>3 people viewing this retreat now</span>
-      </div>
 
       <div className="mt-5 space-y-2">
         <a
@@ -49,11 +43,9 @@ export function PricingWidget({
         </a>
       </div>
 
-      <div className="mt-4 space-y-1.5 text-xs text-stone-500">
-        <p className="flex items-center gap-1.5"><Shield size={11} /> No hidden fees</p>
-        <p className="flex items-center gap-1.5"><Shield size={11} /> Free cancellation available</p>
-        <p className="flex items-center gap-1.5"><Shield size={11} /> Response guaranteed within 24 h</p>
-      </div>
+      <p className="mt-4 text-xs text-stone-500">
+        Booking is completed on partner site BookRetreats. Inclusions and cancellation terms vary by retreat — check the listing before you book.
+      </p>
     </aside>
   );
 }

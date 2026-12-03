@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { JsonLd } from "@/components/seo/json-ld";
+import { QuickAnswer } from "@/components/ui/quick-answer";
+import { RelatedLinks } from "@/components/ui/related-links";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { articleLd } from "@/lib/seo/jsonld";
 import { AffiliateButton } from "@/components/ui/affiliate-button";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
 import { RetreatCard } from "@/components/retreats/retreat-card";
+import { OptimizedImage } from "@/components/ui/optimized-image";
 import { getPostBySlug, getAllPosts } from "@/lib/blog";
 import { getFeaturedRetreats } from "@/lib/retreats";
 import { Clock, Calendar, User } from "lucide-react";
-import Image from "next/image";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,18 +25,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return { title: "Not Found" };
-  return {
+  return buildMetadata({
     title: post.title,
     description: post.metaDescription,
-    alternates: { canonical: `/blog/${slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.metaDescription,
-      images: [{ url: post.coverImage }],
-      type: "article",
-      publishedTime: post.publishedAt
-    }
-  };
+    path: `/blog/${slug}`,
+    type: "article",
+    ownOgImage: true,
+    publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt ?? post.publishedAt
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -40,35 +42,6 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const featured = getFeaturedRetreats().slice(0, 3);
-
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.metaDescription,
-    image: [`https://yogaretreatturkey.com${post.coverImage}`],
-    datePublished: post.publishedAt,
-    author: {
-      "@type": "Person",
-      name: post.author.name,
-      jobTitle: post.author.role
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Yoga Retreat Turkey",
-      url: "https://yogaretreatturkey.com"
-    }
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: post.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer }
-    }))
-  };
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-10 md:px-6">
@@ -81,9 +54,9 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       <div className="relative mt-6 h-64 overflow-hidden rounded-3xl md:h-80">
-        <Image
+        <OptimizedImage
           src={post.coverImage}
-          alt={post.title}
+          alt={`Yoga retreat in Turkey guide showing ${post.category.toLowerCase()} — ${post.title}`}
           fill
           className="object-cover"
           priority
@@ -103,24 +76,27 @@ export default async function BlogPostPage({ params }: Props) {
           </span>
           <span className="flex items-center gap-1.5">
             <Calendar size={14} />{" "}
-            {new Date(post.publishedAt).toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "long",
-              year: "numeric"
-            })}
+            <time dateTime={post.updatedAt ?? post.publishedAt}>
+              Last updated{" "}
+              {new Date(post.updatedAt ?? post.publishedAt).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+              })}
+            </time>
           </span>
           <span className="flex items-center gap-1.5">
             <Clock size={14} /> {post.readTime} min read
           </span>
         </div>
 
-        <p className="mt-6 text-lg leading-relaxed text-stone-600">{post.excerpt}</p>
+        <div className="mt-6"><QuickAnswer label="Summary">{post.excerpt}</QuickAnswer></div>
       </div>
 
       <div className="mt-10 rounded-3xl border border-stone-200 bg-stone-50 p-6">
         <p className="text-sm font-medium text-stone-700 mb-3">Ready to book?</p>
         <p className="text-sm text-stone-600 mb-4">
-          Browse 2,300+ verified yoga retreats in Turkey — with free cancellation options.
+          Compare hand-picked yoga retreats in Turkey, with per-person prices and clear inclusions.
         </p>
         <AffiliateButton label="Browse Retreats on BookRetreats" />
       </div>
@@ -135,9 +111,9 @@ export default async function BlogPostPage({ params }: Props) {
       </article>
 
       <div className="mt-12 rounded-3xl border border-stone-900 bg-stone-900 p-8 text-white">
-        <h3 className="text-2xl font-semibold">Find Your Perfect Retreat</h3>
+        <h2 className="text-2xl font-semibold">Find Your Perfect Retreat</h2>
         <p className="mt-2 text-stone-300">
-          Use our AI-powered concierge to get a personalised shortlist in under a minute.
+          Use our AI match tool to get a shortlist based on your dates, budget and style.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <AffiliateButton label="Book on BookRetreats" variant="outline" />
@@ -152,7 +128,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       {post.faqs.length > 0 && (
         <section className="mt-14">
-          <h3 className="text-2xl font-semibold text-stone-900 mb-6">Frequently Asked Questions</h3>
+          <h2 className="text-2xl font-semibold text-stone-900 mb-6">Frequently Asked Questions</h2>
           <FAQAccordion items={post.faqs} />
         </section>
       )}
@@ -171,7 +147,7 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
 
       <section className="mt-14">
-        <h3 className="text-2xl font-semibold text-stone-900 mb-6">Featured Retreats</h3>
+        <h2 className="text-2xl font-semibold text-stone-900 mb-6">Featured Retreats</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {featured.map((retreat) => (
             <RetreatCard key={retreat.id} retreat={retreat} />
@@ -179,19 +155,24 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </section>
 
+      <RelatedLinks currentPath={`/blog/${slug}`} />
+
       <div className="mt-8">
         <Link href="/blog" className="text-sm font-medium text-stone-700 hover:text-stone-900 transition">
           ← Back to Blog
         </Link>
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      <JsonLd
+        data={articleLd({
+          title: post.title,
+          metaDescription: post.metaDescription,
+          coverImage: post.coverImage,
+          publishedAt: post.publishedAt,
+          updatedAt: post.updatedAt,
+          path: `/blog/${slug}`,
+          author: post.author
+        })}
       />
     </div>
   );

@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo/metadata";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 
-export const metadata: Metadata = {
-  title: "Host & Partner with Us",
-  description: "Join a premium marketplace trusted by global wellness travelers seeking curated retreat experiences in Turkey.",
-  alternates: { canonical: "/hosts" }
-};
+export const metadata: Metadata = buildMetadata({
+  title: "List Your Yoga Retreat in Turkey",
+  description:
+    "Retreat hosts: get your yoga retreat in Turkey in front of travellers comparing options on Yoga Retreat Turkey.",
+  path: "/hosts",
+  noindex: true
+});
 
-const metrics = [
-  { label: "Avg. qualified enquiry rate", value: "37%" },
-  { label: "Global high-intent audience", value: "42 countries" },
-  { label: "Median response SLA", value: "< 24h" }
-];
 
 export default function HostsPage() {
   return (
@@ -23,14 +21,6 @@ export default function HostsPage() {
           <p className="max-w-2xl text-lg leading-relaxed text-stone-600">
             We help high-quality retreat brands convert better through trust-first listing design, AI-powered matching, and concierge-supported enquiries.
           </p>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {metrics.map((metric) => (
-              <div key={metric.label} className="rounded-2xl border border-stone-200 bg-white p-5">
-                <p className="text-2xl font-semibold text-stone-900">{metric.value}</p>
-                <p className="mt-1 text-sm text-stone-600">{metric.label}</p>
-              </div>
-            ))}
-          </div>
           <div className="rounded-3xl border border-stone-200 bg-white p-6 text-sm text-stone-700">
           <h2 className="mb-3 text-xl font-semibold text-stone-900">Why partner with us</h2>
             <ul className="mt-3 space-y-2">
@@ -42,7 +32,7 @@ export default function HostsPage() {
         </div>
 
         <div>
-          <h3 className="mb-3 text-xl font-semibold text-stone-900">List your retreat</h3>
+          <h2 className="mb-3 text-xl font-semibold text-stone-900">List your retreat</h2>
           <InquiryForm />
         </div>
       </div>

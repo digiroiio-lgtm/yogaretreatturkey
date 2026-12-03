@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "Privacy policy placeholder for Yoga Retreat Turkey.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = buildMetadata({
+  title: "Privacy Policy",
+  description: "Privacy policy for Yoga Retreat Turkey.",
+  path: "/privacy",
+  noindex: true
+});
 
 export default function PrivacyPage() {
   return (

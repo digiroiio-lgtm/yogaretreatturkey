@@ -5,7 +5,11 @@ import { RetreatCard } from "@/components/retreats/retreat-card";
 import { AffiliateButton } from "@/components/ui/affiliate-button";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { FAQAccordion } from "@/components/ui/faq-accordion";
-import { getRetreatsByCity, getRetreatsByCategory, getFeaturedRetreats } from "@/lib/retreats";
+import { getComboRetreats, getFeaturedRetreats, formatPrice } from "@/lib/retreats";
+import { JsonLd } from "@/components/seo/json-ld";
+import { QuickAnswer } from "@/components/ui/quick-answer";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { collectionPageLd } from "@/lib/seo/jsonld";
 import { CITIES, RETREAT_TYPES } from "@/lib/constants";
 
 type Props = { params: Promise<{ segment: string; type: string }> };
@@ -23,11 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!city || !retreatType) return { title: "Not Found" };
 
-  return {
-    title: `${retreatType.name} in ${city.name}, Turkey | 2026 Guide`,
-    description: `Find the best ${retreatType.name.toLowerCase()} in ${city.name}, Turkey. Verified retreats, transparent pricing, and AI-matched recommendations. Free cancellation options.`,
-    alternates: { canonical: `/yoga-retreats/turkey/${segment}/${type}` }
-  };
+  return buildMetadata({
+    title: `${retreatType.name} in ${city.name}, Turkey (2026/2027)`,
+    description: `Find ${retreatType.name.toLowerCase()} options in ${city.name}, Turkey: typical prices, best months and listed retreats with per-person pricing.`,
+    path: `/yoga-retreats/turkey/${segment}/${type}`,
+    // City × type combinations are navigation pages, kept out of the index.
+    noindex: true
+  });
 }
 
 export default async function CityTypePage({ params }: Props) {
@@ -37,15 +43,7 @@ export default async function CityTypePage({ params }: Props) {
 
   if (!city || !retreatType) notFound();
 
-  const cityRetreats = getRetreatsByCity(segment);
-  const categoryRetreats = retreatType.categoryTag
-    ? getRetreatsByCategory(retreatType.categoryTag)
-    : [];
-
-  const combined = cityRetreats.filter((r) =>
-    categoryRetreats.length === 0 ? true : categoryRetreats.some((c) => c.id === r.id)
-  );
-
+  const combined = getComboRetreats(segment, type);
   const displayRetreats = combined.length ? combined : getFeaturedRetreats().slice(0, 4);
 
   const pageTitle = `${retreatType.name} in ${city.name}, Turkey`;
@@ -57,8 +55,9 @@ export default async function CityTypePage({ params }: Props) {
     },
     {
       question: `How much does a ${retreatType.name.toLowerCase()} in ${city.name} cost?`,
-      answer:
-        "Prices vary by duration and accommodation type. Expect $1,200–$3,200 per person for 4–8 nights including accommodation and meals. Luxury options may be higher."
+      answer: combined.length
+        ? `Listed ${retreatType.name.toLowerCase()}s in ${city.name} cost ${formatPrice(Math.min(...combined.map((r) => r.price)), combined[0].currency)}–${formatPrice(Math.max(...combined.map((r) => r.price)), combined[0].currency)} per person for ${Math.min(...combined.map((r) => r.duration))}–${Math.max(...combined.map((r) => r.duration))} days, accommodation and meals as listed on each retreat page.`
+        : "Prices vary by duration and accommodation type. Across Turkey, expect roughly $1,200–$3,200 per person for 4–8 nights including accommodation and meals."
     },
     {
       question: `When is the best time for a ${retreatType.name.toLowerCase()} in ${city.name}?`,
@@ -84,27 +83,9 @@ export default async function CityTypePage({ params }: Props) {
     href: `/yoga-retreats/turkey/${segment}/${t.slug}`
   }));
 
-  const schemaFAQ = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer }
-    }))
-  };
-
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: pageTitle,
-    itemListElement: displayRetreats.map((r, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: r.title,
-      url: `https://yogaretreatturkey.com/retreats/${r.slug}`
-    }))
-  };
+  const quickAnswer = combined.length
+    ? `We list ${combined.length} ${retreatType.name.toLowerCase()}${combined.length > 1 ? "s" : ""} in ${city.name}, from ${formatPrice(Math.min(...combined.map((r) => r.price)), combined[0].currency)} to ${formatPrice(Math.max(...combined.map((r) => r.price)), combined[0].currency)} per person for ${Math.min(...combined.map((r) => r.duration))}–${Math.max(...combined.map((r) => r.duration))} days. ${city.description}`
+    : `We do not list a ${retreatType.name.toLowerCase()} in ${city.name} yet. ${city.description} The picks below are featured retreats elsewhere in Turkey.`;
 
   return (
     <div>
@@ -129,8 +110,11 @@ export default async function CityTypePage({ params }: Props) {
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-stone-600">
             Discover the finest {retreatType.name.toLowerCase()} options in {city.name}, Turkey.{" "}
-            {city.description} Verified programs with free cancellation options.
+            {city.description}
           </p>
+          <div className="mt-6 max-w-3xl">
+            <QuickAnswer>{quickAnswer}</QuickAnswer>
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <AffiliateButton label={`Book in ${city.name}`} size="lg" />
             <Link
@@ -144,9 +128,12 @@ export default async function CityTypePage({ params }: Props) {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 py-14 md:px-6">
+        <h2 className="text-2xl font-semibold text-stone-900 mb-2">
+          {retreatType.name} listings in {city.name}
+        </h2>
         <p className="text-stone-500 text-sm mb-6">
           {combined.length} matched retreat{combined.length !== 1 ? "s" : ""}
-          {combined.length === 0 && " — showing top-rated alternatives while we add more"}
+          {combined.length === 0 && " — showing featured retreats elsewhere in Turkey"}
         </p>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {displayRetreats.map((retreat) => (
@@ -160,9 +147,9 @@ export default async function CityTypePage({ params }: Props) {
 
       <section className="border-t border-stone-200 bg-stone-50">
         <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6">
-          <h3 className="text-lg font-semibold text-stone-900 mb-4">
+          <h2 className="text-lg font-semibold text-stone-900 mb-4">
             {retreatType.name} in Other Turkish Cities
-          </h3>
+          </h2>
           <div className="flex flex-wrap gap-2">
             {relatedCityLinks.map((link) => (
               <Link
@@ -175,9 +162,9 @@ export default async function CityTypePage({ params }: Props) {
             ))}
           </div>
 
-          <h3 className="text-lg font-semibold text-stone-900 mt-8 mb-4">
+          <h2 className="text-lg font-semibold text-stone-900 mt-8 mb-4">
             Other Retreat Types in {city.name}
-          </h3>
+          </h2>
           <div className="flex flex-wrap gap-2">
             {relatedTypeLinks.map((link) => (
               <Link
@@ -193,19 +180,20 @@ export default async function CityTypePage({ params }: Props) {
       </section>
 
       <section className="mx-auto w-full max-w-4xl px-4 py-14 md:px-6">
-        <h3 className="text-2xl font-semibold text-stone-900 mb-8 text-center">
+        <h2 className="text-2xl font-semibold text-stone-900 mb-8 text-center">
           Frequently Asked Questions
-        </h3>
+        </h2>
         <FAQAccordion items={faqs} />
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFAQ) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      <JsonLd
+        data={collectionPageLd({
+          name: pageTitle,
+          description: `${retreatType.name} options in ${city.name}, Turkey.`,
+          path: `/yoga-retreats/turkey/${segment}/${type}`,
+          about: city.name,
+          items: combined.map((r) => ({ name: r.title, path: `/retreats/${r.slug}` }))
+        })}
       />
     </div>
   );
