@@ -18,6 +18,22 @@ const ContentSecurityPolicy = [
   .concat(";");
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        // Retired: the Muğla province segment had negligible English search demand
+        // and cannibalised the Fethiye / Bodrum / Kaş destination pages.
+        source: "/yoga-retreats/turkey/mugla",
+        destination: "/yoga-retreats/turkey",
+        permanent: true
+      },
+      {
+        source: "/yoga-retreats/turkey/mugla/:type",
+        destination: "/yoga-retreats/turkey",
+        permanent: true
+      }
+    ];
+  },
   async headers() {
     return [
       {

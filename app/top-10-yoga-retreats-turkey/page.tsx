@@ -330,13 +330,13 @@ export default function Top10Page() {
             {
               name: "Bodrum",
               description: "Luxury beachfront retreats on the Aegean with boutique villa stays and pristine turquoise bays.",
-              href: "/yoga-retreats/turkey/mugla",
+              href: "/yoga-retreats/turkey/bodrum",
               tag: "Luxury & beachfront"
             },
             {
               name: "Fethiye",
               description: "Surf & yoga lifestyle with laid-back vibes, the Blue Lagoon, and community-driven retreat culture.",
-              href: "/yoga-retreats/turkey/mugla",
+              href: "/yoga-retreats/turkey/fethiye",
               tag: "Surf + yoga"
             },
             {

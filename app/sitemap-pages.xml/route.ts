@@ -14,6 +14,7 @@ const CORE_PAGES = [
   { path: "/yoga-retreats", priority: 0.75, lastModified: SITE_LAUNCH },
   { path: "/blog", priority: 0.8, lastModified: SITE_LAUNCH },
   { path: "/guides", priority: 0.7, lastModified: SITE_LAUNCH },
+  { path: "/host-a-yoga-retreat-in-turkey", priority: 0.8, lastModified: "2026-09-05" },
   { path: "/about", priority: 0.4, lastModified: SITE_LAUNCH },
   { path: "/contact", priority: 0.4, lastModified: SITE_LAUNCH },
   { path: "/privacy", priority: 0.3, lastModified: SITE_LAUNCH },
